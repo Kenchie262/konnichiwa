@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="https://file.garden/avfrhhNmL46cQZyA/Untitled%20design.png">
+    <link rel="apple-touch-icon" href="https://file.garden/avfrhhNmL46cQZyA/Untitled%20design.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konnichiwa</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#080607">
+    <script src="inspect.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<nav class="nav" aria-label="Main">
+  <div class="nav-inner">
+    <a class="brand" id="brandSwitcher" href="#/" data-route="/" aria-label="Konnichiwa home"><span class="brand-name">KONNICHIWA</span><img class="brand-mark" src="https://file.garden/avfrhhNmL46cQZyA/Untitled%20design.png" alt="" aria-hidden="true"></a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a class="nav-link" href="#/" data-route="/" data-nav="home">About</a>
+        <a class="nav-link" href="#/halloffame" data-route="/halloffame" data-nav="halloffame">Hall of Fame</a>
+        <a class="nav-link" href="#/members" data-route="/members" data-nav="members">Members</a>
+        <a class="nav-link" href="#/hall-of-shame" data-route="/hall-of-shame" data-nav="shame">Hall of Shame</a>
+      </div>
+      <span class="divider" aria-hidden="true"></span>
+
+      <button class="icon-btn" type="button" id="musicBtn" aria-label="Play background music" aria-pressed="false" title="Play background music">
+        <svg id="musicIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+          <line x1="2" y1="2" x2="22" y2="22"></line>
+        </svg>
+      </button>
+
+      <button class="icon-btn md-hide" type="button" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a class="nav-link" href="#/" data-route="/" data-nav="home">About</a>
+    <a class="nav-link" href="#/halloffame" data-route="/halloffame" data-nav="halloffame">Hall of Fame</a>
+    <a class="nav-link" href="#/members" data-route="/members" data-nav="members">Members</a>
+    <a class="nav-link" href="#/hall-of-shame" data-route="/hall-of-shame" data-nav="shame">Hall of Shame</a>
+  </div>
+</nav>
+<main id="main-content" tabindex="-1">
+  <section class="view active" id="view-home" aria-label="Home">
+    <div class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <img class="hero-logo fade-up d1" src="https://file.garden/avfrhhNmL46cQZyA/konni.png" alt="KONNICHIWA" width="400" height="200" onerror="this.style.display='none'">
+          <p class="hero-copy fade-up d2">Founded by Kenchie, moderated by Iyah, reborn with the trust of Trust and Kyu. While others faded away into the shadows, we emerged from the ashes. Kenchie, Kyu, and Adam are the creator of an empire, the names that define the throne, the authority in the room before any word is said. We do not seek power, we are power. We do not strive for the crown. We give value to the crown. Konnichiwa is above the hierarchy. We are the throne, the law, and the name all empires come to respect.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+    <section class="view" id="view-management" aria-label="Hall of Fame">
+    <div class="fame-page-heading" aria-label="Hall of Fame heading">
+      <h1 class="fame-page-title">HALL OF FAME</h1>
+      <span class="fame-page-underline" aria-hidden="true"></span>
+    </div>
+    <div class="members-page">
+      <aside class="identity-panel">
+        <div class="avatar-wrapper">
+          <img class="avatar" id="identityAvatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Management avatar">
+          <img class="avatar-deco" id="identityDeco" alt="" aria-hidden="true">
+          <span class="presence-dot" id="identityDot" data-status="offline"></span>
+        </div>
+        <div>
+          <h1 class="member-name" id="identityName">Hall of Fame</h1>
+          <p class="member-handle" id="identityHandle"></p>
+        </div>
+        <p class="member-role" id="identityRole"></p>
+        <p class="member-bio" id="identityBio"></p>
+        <div class="activity-chip hidden" id="identityActivity">
+          <img id="identityActivityIcon" alt="" aria-hidden="true">
+          <span class="chip-text" id="identityActivityText"></span>
+        </div>
+      </aside>
+
+      <div class="showcase" id="showcase">
+        <div class="carousel-container"><div class="carousel" id="carousel" role="listbox" aria-label="Member carousel"></div></div>
+        <div class="grid-view" id="gridView"></div>
+      </div>
+
+      <aside class="navigator" aria-label="Member navigation">
+        <div class="view-toggle">
+          <button class="view-btn is-active" id="viewSingle" type="button" aria-label="Carousel view" aria-pressed="true" title="Carousel view">◈</button>
+          <button class="view-btn" id="viewGrid" type="button" aria-label="Grid view" aria-pressed="false" title="Grid view">▦</button>
+        </div>
+        <div class="rail-wrap"><div class="rail" id="rail" role="tablist" aria-label="Choose member"></div></div>
+      </aside>
+    </div>
+  </section>
+  <section class="view" id="view-members" aria-label="Members">
+    <div class="members-directory container">
+      <div class="fame-page-heading exclusive-page-heading" aria-label="Exclusive heading">
+        <h1 class="fame-page-title">EXCLUSIVE</h1>
+        <span class="fame-page-underline" aria-hidden="true"></span>
+      </div>
+      <div class="directory-grid" id="membersDirectory" aria-live="polite"></div>
+    </div>
+  </section>
+  <section class="view" id="view-hall-of-shame" aria-label="Hall of Shame">
+    <div class="members-directory container">
+      <div class="fame-page-heading" aria-label="Hall of Shame heading">
+        <h1 class="fame-page-title">HALL OF SHAME</h1>
+        <span class="fame-page-underline" aria-hidden="true"></span>
+      </div>
+      <div class="shame-cards" id="shameCards" aria-label="Hall of Shame cards"></div>
+    </div>
+  </section>
+</main>
+
+<audio id="bgMusic" preload="none" loop src="https://file.garden/avfrhhNmL46cQZyA/bumpin.mp3"></audio>
+</body>
+</html>

@@ -5,7 +5,7 @@ const typingElement = document.getElementById("typing");
   'use strict';
 
   var MUSIC_LINKS = {
-    kenchie: 'https://file.garden/avfrhhNmL46cQZyA/kenchiekonni.mp3',
+    kenchie: 'https://file.garden/avfrhhNmL46cQZyA/ssstik.io_1796745114698.mp3',
     kyu: 'https://file.garden/avfrhhNmL46cQZyA/7580564103698156817-Tikdown.net.mp4',
     adam: 'https://file.garden/avfrhhNmL46cQZyA/adamkonni.mp3',
     iyah: 'https://file.garden/avfrhhNmL46cQZyA/iyahkonni.mp3',

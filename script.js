@@ -25,7 +25,7 @@ const typingElement = document.getElementById("typing");
   };
 
   var HALL_OF_FAME = [
-    {name:'Kenchie', role:'FOUNDER', music:MUSIC_LINKS.kenchie, discordId:'444393598621057054', handle:'@K0xz', management: true, banner: 'https://file.garden/avfrhhNmL46cQZyA/kenchiekonni.gif', bio:'kahit ganon ginawa sa akin mahal ko pa rin.'},
+    {name:'Kenchie', role:'FOUNDER', music:MUSIC_LINKS.kenchie, discordId:'444393598621057054', handle:'@K0xz', management: true, banner: 'https://file.garden/avfrhhNmL46cQZyA/kenchiekonni.gif', bio:'hi beng - chiekenchie'},
     {name:'Kyu', role:'', music:MUSIC_LINKS.kyu, discordId:'765156012503072788', handle:'@Kyu', management: true, banner: 'https://file.garden/avfrhhNmL46cQZyA/kyukonni.gif', bio:''},
     {name:'Adam', role:'', music:MUSIC_LINKS.adam, discordId:'1317496953201754122', handle:'@Adam', management: true, banner: 'https://file.garden/avfrhhNmL46cQZyA/adamkonni.gif', bio:''},
     {name:'Iyah', role:'', music:MUSIC_LINKS.iyah, discordId:'1208365640612712498', handle:'@Iyah', management: true, banner:'https://file.garden/avfrhhNmL46cQZyA/iyahkonni.gif', bio:''},
@@ -331,7 +331,7 @@ const typingElement = document.getElementById("typing");
   var musicIcon = document.getElementById('musicIcon');
   var NOTE_ON   = '<path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle>';
   var NOTE_OFF  = NOTE_ON + '<line x1="2" y1="2" x2="22" y2="22"></line>';
-  var siteMusicSrc = 'https://file.garden/avfrhhNmL46cQZyA/Alex%20Crichton%20-%20Merry%20Christmas%2C%20i%20miss%20you%20(Lyrics)%20-%20Cakes%20%26%20Eclairs.mp3';
+  var siteMusicSrc = 'https://file.garden/avfrhhNmL46cQZyA/Justin%20Bieber%20-%20Mistletoe%20(Official%20Music%20Video).mp3';
   var currentMusicMode = 'site';
   var currentMemberMusic = null;
   var musicWanted = false;

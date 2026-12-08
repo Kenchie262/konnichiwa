@@ -22,6 +22,7 @@ const typingElement = document.getElementById("typing");
     ira:'https://file.garden/avfrhhNmL46cQZyA/iramusic.mp3',
     yin:'https://file.garden/avfrhhNmL46cQZyA/7427632377960123680-Tikdown.net.mp4',
     vii:'https://file.garden/avfrhhNmL46cQZyA/B443BE61-7CB3-46B8-BAEE-5F9781C6FFDB.mp3',
+    lao:'',
   };
 
   var HALL_OF_FAME = [
@@ -52,6 +53,7 @@ const typingElement = document.getElementById("typing");
     {name:'Kwene', discordId:'872801712421871666', handle:'@Kwene', music:MUSIC_LINKS.kwene, banner:'https://file.garden/avfrhhNmL46cQZyA/kwenekonni.gif', bio:''},
     {name:'Xavii', discordId:'829883171486957589', handle:'@Xavii', music:MUSIC_LINKS.xavii, banner:'https://file.garden/avfrhhNmL46cQZyA/xavikonni.gif', bio:''},
     {name:'Yali', discordId:'1185743723875811471', handle:'@Yali', music:MUSIC_LINKS.yali, banner:'https://file.garden/avfrhhNmL46cQZyA/yalikonni.gif', bio:''},
+    {name:'Lao', discordId:'711188339021185106', handle:'@Lao', music:MUSIC_LINKS.lao, banner:'https://file.garden/avfrhhNmL46cQZyA/laonai.gif', bio:''},    
   ];
 
 

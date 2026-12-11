@@ -6,6 +6,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Konnichiwa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <meta name="theme-color" content="#07110b">
     <script src="inspect.js" defer></script>
@@ -26,6 +29,7 @@
         <a class="nav-link" href="#/halloffame" data-route="/halloffame" data-nav="halloffame">Hall of Fame</a>
         <a class="nav-link" href="#/members" data-route="/members" data-nav="members">Members</a>
         <a class="nav-link" href="#/hall-of-shame" data-route="/hall-of-shame" data-nav="shame">Hall of Shame</a>
+        <a class="nav-link" href="#/banners" data-route="/banners" data-nav="banners">Banners</a>
       </div>
       <span class="divider" aria-hidden="true"></span>
 
@@ -50,6 +54,7 @@
     <a class="nav-link" href="#/halloffame" data-route="/halloffame" data-nav="halloffame">Hall of Fame</a>
     <a class="nav-link" href="#/members" data-route="/members" data-nav="members">Members</a>
     <a class="nav-link" href="#/hall-of-shame" data-route="/hall-of-shame" data-nav="shame">Hall of Shame</a>
+    <a class="nav-link" href="#/banners" data-route="/banners" data-nav="banners">Banners</a>
   </div>
 </nav>
 <main id="main-content" tabindex="-1">
@@ -119,6 +124,17 @@
         <span class="fame-page-underline" aria-hidden="true"></span>
       </div>
       <div class="shame-cards" id="shameCards" aria-label="Hall of Shame cards"></div>
+    </div>
+  </section>
+  <section class="view" id="view-banners" aria-label="Banners">
+    <div class="fame-page-heading banners-page-heading" aria-label="Banners heading">
+      <h1 class="fame-page-title banners-page-title">BANNERS</h1>
+      <span class="fame-page-underline" aria-hidden="true"></span>
+    </div>
+    <div class="banners-page-content" aria-label="Banner collection">
+      <button class="banner-preview-card" id="communityNamesCard" type="button" aria-haspopup="dialog" aria-controls="communityNamesModal">
+        <span class="banner-preview-copy"><strong></strong><span class="banner-preview-action"> <span aria-hidden="true"></span></span></span>
+      </button>
     </div>
   </section>
 </main>

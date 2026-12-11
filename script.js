@@ -26,7 +26,7 @@ const typingElement = document.getElementById("typing");
   };
 
   var HALL_OF_FAME = [
-    {name:'Kenchie', role:'FOUNDER', music:MUSIC_LINKS.kenchie, discordId:'444393598621057054', handle:'@K0xz', management: true, banner: 'https://file.garden/avfrhhNmL46cQZyA/kenchiekonni.gif', bio:'hi beng - chiekenchie'},
+    {name:'Kenchie', role:'FOUNDER', music:MUSIC_LINKS.kenchie, discordId:'444393598621057054', handle:'@K0xz', management: true, banner: 'https://file.garden/avfrhhNmL46cQZyA/kenchiekonni.gif', bio:'hi beng -chiekenchie'},
     {name:'Kyu', role:'', music:MUSIC_LINKS.kyu, discordId:'765156012503072788', handle:'@Kyu', management: true, banner: 'https://file.garden/avfrhhNmL46cQZyA/kyukonni.gif', bio:''},
     {name:'Adam', role:'', music:MUSIC_LINKS.adam, discordId:'1317496953201754122', handle:'@Adam', management: true, banner: 'https://file.garden/avfrhhNmL46cQZyA/adamkonni.gif', bio:''},
     {name:'Iyah', role:'', music:MUSIC_LINKS.iyah, discordId:'1208365640612712498', handle:'@Iyah', management: true, banner:'https://file.garden/avfrhhNmL46cQZyA/iyahkonni.gif', bio:''},
@@ -120,7 +120,8 @@ const typingElement = document.getElementById("typing");
     '/':             document.getElementById('view-home'),
     '/halloffame':   document.getElementById('view-management'),
     '/members':      document.getElementById('view-members'),
-    '/hall-of-shame': document.getElementById('view-hall-of-shame')
+    '/hall-of-shame': document.getElementById('view-hall-of-shame'),
+    '/banners':       document.getElementById('view-banners')
   };
   var navLinks = document.querySelectorAll('[data-route]');
 
@@ -144,6 +145,7 @@ const typingElement = document.getElementById("typing");
     if (h === '/halloffame' || h === '/management' || h === '/manage') return '/halloffame';
     if (h === '/members' || h === '/mem') return '/members';
     if (h === '/hall-of-shame' || h === '/shame') return '/hall-of-shame';
+    if (h === '/banners' || h === '/banner') return '/banners';
 
     return activeRoute || '/';
   }
@@ -280,7 +282,7 @@ const typingElement = document.getElementById("typing");
       if (on) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
-    document.title = r === '/halloffame' ? 'KONNICHIWA | HALL OF FAME' : (r === '/hall-of-shame' ? 'KONNICHIWA | HALL OF SHAME' : (r === '/members' ? 'KONNICHIWA | MEMBERS' : 'KONNICHIWA'));
+    document.title = r === '/halloffame' ? 'KONNICHIWA | HALL OF FAME' : (r === '/hall-of-shame' ? 'KONNICHIWA | HALL OF SHAME' : (r === '/members' ? 'KONNICHIWA | MEMBERS' : (r === '/banners' ? 'KONNICHIWA | BANNERS' : 'KONNICHIWA')));
     if (r === '/halloffame' || r === '/members') {
       renderPresence();
       connectSocket();
@@ -984,6 +986,72 @@ const typingElement = document.getElementById("typing");
     });
   }
 
+  function initCommunityNamesCard() {
+    var card = document.getElementById('communityNamesCard');
+    if (!card) return;
+    function closeModal(modal) {
+      if (!modal) return;
+      modal.classList.remove('is-open');
+      document.body.classList.remove('community-names-open');
+      if (activeModal === modal) activeModal = null;
+      window.setTimeout(function () { if (modal.parentNode) modal.parentNode.removeChild(modal); }, 220);
+      document.removeEventListener('keydown', onKeydown);
+      card.focus();
+    }
+    var activeModal = null;
+    function onKeydown(event) {
+      if (event.key === 'Escape' && activeModal) closeModal(activeModal);
+    }
+    card.addEventListener('click', function () {
+      if (activeModal) return;
+      var modal = document.createElement('div');
+      modal.className = 'community-names-modal';
+      modal.id = 'communityNamesModal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-labelledby', 'communityNamesTitle');
+      modal.setAttribute('aria-label', 'KONNICHIWA S2 BANNER');
+      modal.innerHTML = `
+        <div class="community-names-panel" role="document" aria-label="KONNICHIWA S2 banner canvas">
+          <div class="s2-card-snowfall" aria-hidden="true"></div>
+          <div class="s2-banner-content">
+            <h2 class="s2-banner-title" id="communityNamesTitle">KENCHIE KYU ADAM</h2>
+            <div class="s2-banner-names" aria-label="Community names">
+              <span>Iyah, Ciya, Kaeri, Gab, Meg,</span>
+              <span>Luca, Rich, Gia, Zai, Jia, Lao,</span>
+              <span>Kye, Syeb, Flex, Ziyah, Aezeya, Lexus,</span>
+              <span>Calm, Sam, Trev, Kel, Kiya, Kwene,</span>
+              <span>Silva, Yin, Haku, Pyu, Yali, Mer,</span>
+              <span>Ish, Athena, Vii, Kyu, Revy, Cozy,</span>
+              <span>Kaii, Koide, Reed, Mostt, Xavii,</span>
+              <span>Cosmo</span>
+            </div>
+            <div class="s2-banner-mark" aria-label="Konnichiwa">
+              <div class="s2-banner-mark-english">KONNICHIWA</div>
+              <div class="s2-banner-mark-japanese" lang="ja">こんにちは</div>
+            </div>
+          </div>
+        </div>`;
+      var cardSnow = modal.querySelector('.s2-card-snowfall');
+      for (var snowIndex = 0; snowIndex < 42; snowIndex++) {
+        var snowDot = document.createElement('i');
+        snowDot.className = 's2-card-snowflake';
+        snowDot.style.left = (Math.random() * 100) + '%';
+        snowDot.style.setProperty('--flake-size', (2 + Math.random() * 3) + 'px');
+        snowDot.style.setProperty('--flake-duration', (8 + Math.random() * 10) + 's');
+        snowDot.style.setProperty('--flake-delay', (-Math.random() * 18) + 's');
+        snowDot.style.setProperty('--flake-drift', ((Math.random() - .5) * 55) + 'px');
+        cardSnow.appendChild(snowDot);
+      }
+      modal.addEventListener('click', function (event) { if (event.target === modal) closeModal(modal); });
+      document.body.appendChild(modal);
+      activeModal = modal;
+      document.body.classList.add('community-names-open');
+      document.addEventListener('keydown', onKeydown);
+      requestAnimationFrame(function () { modal.classList.add('is-open'); });
+    });
+  }
+
   function restoreSiteMusic() {
     if (currentMusicMode !== 'site') setMusicSource(siteMusicSrc, 'site', musicWanted);
   }
@@ -997,6 +1065,7 @@ const typingElement = document.getElementById("typing");
   }
 
   buildHallOfFame();
+  initCommunityNamesCard();
   buildCarousel();
   buildRail();
   buildGrid();

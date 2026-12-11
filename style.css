@@ -1493,3 +1493,416 @@ html, body { background-color:#000000; color:#ffffff; }
   width: clamp(7rem,20vw,13rem);
   box-shadow: 0 0 20px rgba(220,20,60,.65);
 }
+
+
+/* Banners page: reuse the shared site background and centered seasonal heading. */
+#view-banners { min-height:100dvh; position:relative; isolation:isolate; background:transparent; }
+#view-banners .banners-page-heading { padding-top:clamp(6rem,11vh,7.5rem); }
+#view-banners .banners-page-title { position:relative; }
+#view-banners .banners-page-title::after {
+  content:""; position:absolute; z-index:2; width:.92em; height:.88em;
+  right:-.62em; top:-.55em; background:url("santa-hat.png") center/contain no-repeat;
+  pointer-events:none; transform:rotate(9deg);
+}
+#view-banners .banners-page-content { min-height:55vh; width:min(100% - 2rem,76rem); margin:0 auto; }
+@media(max-width:600px) {
+  #view-banners .banners-page-title::after { width:.78em; height:.75em; right:-.48em; top:-.43em; }
+}
+
+
+/* Clickable community banner card and custom S2 banner layout. */
+#view-banners .banners-page-content {
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:2rem 0 6rem;
+}
+:root {
+  /* CARD = still image shown before clicking. OPEN = animated GIF shown inside the banner. */
+  --konnichiwa-s2-card-bg: url("https://file.garden/avfrhhNmL46cQZyA/konnixciaidsa.png");
+  --konnichiwa-s2-open-bg: url("https://file.garden/avfrhhNmL46cQZyA/F07444FA-9CF0-4FF5-895F-3A6BF466EA0D.gif");
+}
+.banner-preview-card {
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:min(100%,32rem);
+  min-height:9rem;
+  padding:1.5rem;
+  overflow:hidden;
+  text-align:center;
+  color:#f5f5f5;
+  background-image:linear-gradient(90deg,rgba(0,0,0,.58),rgba(0,0,0,.18)),var(--konnichiwa-s2-card-bg);
+  background-color:#101512;
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:16px;
+  cursor:pointer;
+  box-shadow:0 18px 55px rgba(0,0,0,.28);
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.banner-preview-card:hover,.banner-preview-card:focus-visible {
+  transform:translateY(-6px);
+  border-color:rgba(255,255,255,.55);
+  box-shadow:0 24px 65px rgba(0,0,0,.4),0 0 24px rgba(255,255,255,.08);
+  outline:none;
+}
+.banner-preview-copy { display:flex; flex:1; flex-direction:column; align-items:center; justify-content:center; gap:.8rem; }
+.banner-preview-copy strong { font-size:clamp(1.25rem,4vw,1.9rem); font-weight:400; letter-spacing:.16em; }
+.banner-preview-action { display:flex; align-items:center; gap:.55rem; font-size:.65rem; letter-spacing:.22em; opacity:.72; }
+
+.community-names-open { overflow:hidden; }
+.community-names-modal {
+  position:fixed;
+  inset:0;
+  z-index:10000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:clamp(.75rem,3vw,2rem);
+  background:rgba(0,0,0,.82);
+  backdrop-filter:blur(9px);
+  opacity:0;
+  transition:opacity .22s ease;
+}
+.community-names-modal.is-open { opacity:1; }
+.community-names-panel {
+  position:relative;
+  isolation:isolate;
+  width:min(100%,76rem);
+  aspect-ratio:16 / 9;
+  max-height:82vh;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:4px;
+  background:#101512;
+  box-shadow:0 25px 90px rgba(0,0,0,.55);
+  transform:translateY(16px) scale(.985);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1);
+}
+.community-names-panel::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background-image:var(--konnichiwa-s2-open-bg);
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+.community-names-panel::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(90deg,rgba(0,0,0,.38),rgba(0,0,0,.16) 55%,rgba(0,0,0,.36));
+  pointer-events:none;
+}
+.community-names-modal.is-open .community-names-panel { transform:translateY(0) scale(1); }
+.s2-banner-content {
+  position:absolute;
+  inset:0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:auto 1fr;
+  align-items:center;
+  column-gap:clamp(1rem,3vw,3.5rem);
+  padding:clamp(1.2rem,4.8vw,4.5rem) clamp(1.25rem,5.5vw,5.5rem);
+  color:#fff;
+  text-shadow:0 2px 16px rgba(0,0,0,.65);
+}
+.s2-banner-title {
+  grid-column:1 / -1;
+  align-self:start;
+  margin:0;
+  text-align:center;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:clamp(2rem,5.1vw,4.8rem);
+  line-height:1;
+  font-weight:500;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.s2-banner-names {
+  justify-self:center;
+  align-self:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:clamp(.22rem,.8vw,.62rem);
+  max-width:100%;
+  font-family:"DM Sans",Arial,sans-serif;
+  font-size:clamp(.78rem,1.65vw,1.48rem);
+  line-height:1.3;
+  font-weight:400;
+  letter-spacing:.025em;
+  text-align:center;
+}
+.s2-banner-names span { display:block; }
+.s2-banner-mark {
+  display:flex;
+  align-items:stretch;
+  justify-self:end;
+  align-self:center;
+  min-height:clamp(12rem,39vh,23rem);
+  border:1px solid rgba(255,255,255,.48);
+  box-shadow:0 12px 35px rgba(0,0,0,.3);
+  background:rgba(8,10,12,.34);
+  backdrop-filter:blur(5px);
+}
+.s2-banner-mark-english {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+  padding:.8rem clamp(.45rem,1.15vw,1rem);
+  color:#fff;
+  font-family:"DM Sans",sans-serif;
+  font-size:clamp(.7rem,1.25vw,1rem);
+  font-weight:600;
+  letter-spacing:.34em;
+  background:rgba(0,0,0,.72);
+}
+.s2-banner-mark-japanese {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  writing-mode:vertical-rl;
+  padding:.7rem clamp(.55rem,1.25vw,1.1rem);
+  color:#fff;
+  font-family:"Noto Serif JP",serif;
+  font-size:clamp(1.8rem,4.1vw,3.8rem);
+  font-weight:500;
+  letter-spacing:.18em;
+  line-height:1.3;
+  background:rgba(230,237,240,.18);
+}
+@media(max-width:700px) {
+  .community-names-panel { width:100%; aspect-ratio:4 / 5; max-height:78vh; }
+  .s2-banner-content {
+    grid-template-columns:minmax(0,1fr) auto;
+    column-gap:.55rem;
+    padding:1.15rem .8rem;
+  }
+  .s2-banner-title { font-size:clamp(1.55rem,7vw,2.5rem); letter-spacing:.07em; }
+  .s2-banner-names { font-size:clamp(.62rem,2.5vw,.9rem); gap:.42rem; letter-spacing:0; }
+  .s2-banner-mark { min-height:clamp(10rem,34vh,17rem); }
+  .s2-banner-mark-english { font-size:.58rem; letter-spacing:.22em; padding:.55rem .32rem; }
+  .s2-banner-mark-japanese { font-size:clamp(1.35rem,6vw,2rem); padding:.5rem .4rem; }
+}
+@media(max-width:390px) {
+  .s2-banner-content { padding:.9rem .55rem; column-gap:.35rem; }
+  .s2-banner-names { font-size:.58rem; }
+  .s2-banner-mark { min-height:9rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .banner-preview-card,.community-names-modal,.community-names-panel { transition:none; }
+}
+
+
+/* Subtle Christmas styling scoped ONLY to the expanded community banner card. */
+.community-names-panel { position:relative; }
+.s2-card-snowfall {
+  position:absolute;
+  inset:0;
+  z-index:1;
+  overflow:hidden;
+  pointer-events:none;
+}
+.s2-card-snowflake {
+  position:absolute;
+  top:-8px;
+  width:var(--flake-size);
+  height:var(--flake-size);
+  border-radius:50%;
+  background:rgba(255,255,255,.92);
+  box-shadow:0 0 6px rgba(255,255,255,.65);
+  opacity:.78;
+  animation:s2-card-snowfall var(--flake-duration) linear var(--flake-delay) infinite;
+}
+@keyframes s2-card-snowfall {
+  from { transform:translate3d(0,-2vh,0); }
+  to { transform:translate3d(var(--flake-drift),105%,0); }
+}
+.s2-banner-content { z-index:2; }
+.s2-banner-title {
+  font-family:"Cormorant Garamond",Georgia,serif;
+  color:#fff8ed;
+  text-shadow:0 2px 8px rgba(0,0,0,.75),0 0 18px rgba(255,220,180,.22);
+  letter-spacing:.14em;
+}
+.s2-banner-kicker {
+  grid-column:1 / -1;
+  justify-self:center;
+  align-self:start;
+  margin:-.35rem 0 .5rem;
+  color:#f0d8a8;
+  font:600 clamp(.48rem,.9vw,.72rem)/1 "DM Sans",Arial,sans-serif;
+  letter-spacing:.3em;
+  text-shadow:0 0 10px rgba(255,220,170,.45);
+}
+.s2-banner-names {
+  font-family:"DM Sans",Arial,sans-serif;
+  color:#fffaf5;
+}
+.s2-banner-mark {
+  border-color:rgba(226,194,139,.68);
+}
+@media(prefers-reduced-motion:reduce) {
+  .s2-card-snowflake { animation:none; display:none; }
+}
+
+
+/* Refined Christmas treatment for the expanded Konnichiwa card only. */
+.community-names-panel {
+  border: 1px solid rgba(224, 190, 125, .38);
+  border-radius: 8px;
+  box-shadow: 0 26px 90px rgba(0,0,0,.58), 0 0 28px rgba(145, 38, 94, .14);
+}
+.community-names-panel::after {
+  background:
+    radial-gradient(ellipse at 48% 48%, rgba(112, 26, 93, .12), transparent 55%),
+    linear-gradient(90deg, rgba(0,0,0,.32), rgba(0,0,0,.12) 55%, rgba(0,0,0,.28));
+}
+.s2-banner-content {
+  padding: clamp(1.25rem, 4.5vw, 4rem) clamp(1.4rem, 5vw, 5rem);
+  column-gap: clamp(1.2rem, 3.2vw, 3.6rem);
+}
+.s2-banner-title {
+  position: relative;
+  color: #f1d9aa;
+  font-family: "Cinzel", "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.85rem, 4.8vw, 4.35rem);
+  font-weight: 500;
+  letter-spacing: .105em;
+  line-height: 1.12;
+  text-shadow: 0 2px 10px rgba(0,0,0,.72), 0 0 20px rgba(241,217,170,.15);
+}
+.s2-banner-title::after {
+  content: "";
+  position: absolute;
+  width: clamp(1.6rem, 3vw, 2.7rem);
+  height: clamp(1.6rem, 3vw, 2.7rem);
+  right: clamp(-2.8rem, -3vw, -1.6rem);
+  top: 50%;
+  transform: translateY(-50%) rotate(8deg);
+  background: url("christmas-holly.png") center / contain no-repeat;
+  opacity: .9;
+  pointer-events: none;
+}
+.s2-banner-names {
+  color: #f1d9aa;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(.98rem, 1.85vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: .035em;
+  line-height: 1.28;
+  gap: clamp(.18rem, .58vw, .48rem);
+  text-shadow: 0 1px 9px rgba(0,0,0,.75);
+}
+.s2-banner-names span {
+  color: inherit;
+  font: inherit;
+}
+.s2-banner-mark {
+  width: clamp(6.3rem, 10vw, 8.2rem);
+  min-height: clamp(13rem, 38vh, 20rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  padding: .85rem .6rem;
+  border: 1px solid rgba(241,217,170,.52);
+  border-radius: 48px 48px 10px 10px;
+  background: linear-gradient(155deg, rgba(18,10,19,.78), rgba(58,24,49,.52));
+  box-shadow: inset 0 1px rgba(255,255,255,.10), 0 12px 35px rgba(0,0,0,.28);
+  backdrop-filter: blur(8px);
+}
+.s2-banner-mark-english {
+  writing-mode: horizontal-tb;
+  transform: none;
+  padding: 0 0 .55rem;
+  width: 100%;
+  color: #f1d9aa;
+  background: transparent;
+  border-bottom: 1px solid rgba(241,217,170,.35);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: clamp(.48rem, .78vw, .66rem);
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-align: center;
+}
+.s2-banner-mark-japanese {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  padding: .1rem 0;
+  color: #fffaf2;
+  background: transparent;
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(1.7rem, 3.7vw, 3.15rem);
+  font-weight: 500;
+  letter-spacing: .12em;
+  line-height: 1.2;
+  text-shadow: 0 0 15px rgba(241,217,170,.18);
+}
+@media (max-width:700px) {
+  .s2-banner-content { padding: 1.1rem .8rem; column-gap: .55rem; }
+  .s2-banner-title { font-size: clamp(1.45rem, 6.5vw, 2.3rem); letter-spacing: .055em; }
+  .s2-banner-title::after { width: 1.25rem; height: 1.25rem; right: -1.15rem; }
+  .s2-banner-names {
+    font-size: clamp(.82rem, 2.7vw, 1.05rem);
+    line-height: 1.25;
+    gap: .35rem;
+    letter-spacing: .01em;
+  }
+  .s2-banner-mark {
+    width: clamp(4.5rem, 18vw, 6rem);
+    min-height: clamp(10rem, 32vh, 15rem);
+    padding: .65rem .35rem;
+    gap: .5rem;
+  }
+  .s2-banner-mark-english { font-size: .46rem; letter-spacing: .1em; }
+  .s2-banner-mark-japanese { font-size: clamp(1.35rem, 5.5vw, 1.8rem); }
+}
+@media (max-width:390px) {
+  .s2-banner-content { padding: .85rem .5rem; column-gap: .35rem; }
+  .s2-banner-title { font-size: 1.35rem; }
+  .s2-banner-names { font-size: .74rem; }
+  .s2-banner-mark { width: 4.15rem; min-height: 9rem; }
+}
+
+
+/* User-requested text color and left alignment refinement. */
+.s2-banner-title,
+.s2-banner-names,
+.s2-banner-names span,
+.s2-banner-mark-english,
+.s2-banner-mark-japanese {
+  color: #e8e0f4 !important;
+}
+.s2-banner-title {
+  text-shadow: 0 2px 10px rgba(0,0,0,.72), 0 0 20px rgba(210,190,245,.18);
+}
+.s2-banner-names {
+  justify-self: start;
+  align-self: center;
+  align-items: flex-start;
+  margin-left: clamp(0px, 1.2vw, 18px);
+  text-align: left;
+}
+.s2-banner-mark-english {
+  border-bottom-color: rgba(232,224,244,.32);
+}
+@media (max-width:700px) {
+  .s2-banner-names {
+    justify-self: start;
+    margin-left: 0;
+    text-align: left;
+    align-items: flex-start;
+  }
+}

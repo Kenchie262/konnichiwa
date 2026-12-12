@@ -1024,7 +1024,7 @@ const typingElement = document.getElementById("typing");
               <span>Silva, Yin, Haku, Pyu, Yali, Mer,</span>
               <span>Ish, Athena, Vii, Kyu, Revy, Cozy,</span>
               <span>Kaii, Koide, Reed, Mostt, Xavii,</span>
-              <span>Cosmo</span>
+              <span>Cosmo, Russ, Ikaris, Slicer</span>
             </div>
             <div class="s2-banner-mark" aria-label="Konnichiwa">
               <div class="s2-banner-mark-english">KONNICHIWA</div>

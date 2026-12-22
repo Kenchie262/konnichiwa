@@ -154,7 +154,7 @@ const typingElement = document.getElementById("typing");
 
 
   var HALL_OF_SHAME_CARDS = [
-    { name: 'POWI', image: '', details: 'FULL NAME: KATE HERRERA DOMINGO\n BISAYA TO NA NAG CHEAT SA TROPA NAMING BISAYA\n KUMBAGA BISAYA EMPOWERMENT' },
+  //  { name: 'POWI', image: '', details: 'FULL NAME: KATE HERRERA DOMINGO\n BISAYA TO NA NAG CHEAT SA TROPA NAMING BISAYA\n KUMBAGA BISAYA EMPOWERMENT' },
   ];
 
   function renderHallOfShameCards() {
